@@ -1,0 +1,183 @@
+.country-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  transition: all 0.7s ease;
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+
+    .country-img {
+      transform: scale(1.06);
+    }
+
+    .country-overlay {
+      opacity: 1;
+    }
+
+    .country-title {
+      color: #6366f1;
+    }
+  }
+
+  .country-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+  }
+
+  .country-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.6),
+      rgba(0, 0, 0, 0)
+    );
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+
+    span {
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+
+  .card-body {
+    padding: 1.75rem;
+
+    .country-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.3s ease;
+    }
+
+    .country-capital {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .country-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid #f1f5f9;
+
+      .meta-block {
+        display: flex;
+        flex-direction: column;
+
+        &.end {
+          align-items: flex-end;
+        }
+
+        .label {
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: #94a3b8;
+          margin-bottom: 0.25rem;
+        }
+
+        .value {
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: #334155;
+          display: flex;
+          align-items: center;
+          gap: 0.4rem;
+        }
+      }
+    }
+  }
+
+  /* ---------------- FAVORITE BUTTON ---------------- */
+  .favorite-btn {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: none;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: #ffffff;
+      transform: scale(1.05);
+    }
+
+    svg {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    &.active svg {
+      color: #ef4444;
+      fill: #ef4444;
+    }
+  }
+}
+
+/* ---------------- DARK MODE ---------------- */
+.dark {
+  .country-card {
+    background-color: #0f172a;
+    border-color: #1e293b;
+
+    .country-title {
+      color: #ffffff;
+    }
+
+    .country-capital,
+    .label {
+      color: #64748b;
+    }
+
+    .value {
+      color: #e2e8f0;
+    }
+
+    .country-meta {
+      border-color: rgba(30, 41, 59, 0.5);
+    }
+
+    .favorite-btn {
+      background: rgba(15, 23, 42, 0.85);
+    }
+  }
+}
